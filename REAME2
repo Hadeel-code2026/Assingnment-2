@@ -1,0 +1,86 @@
+The Difference Between Adjacency List and Adjacency Matrix
+
+Graphs can be represented using two common methods: Adjacency List and Adjacency Matrix.
+
+1. Adjacency List
+
+An Adjacency List represents a graph by storing a list of adjacent vertices for each vertex. Each vertex stores only the vertices connected to it by edges.
+
+Example:
+
+Consider a graph with four vertices: A, B, C, and D.
+
+The edges are:
+
+- A – B
+- A – C
+- B – C
+- C – D
+
+The adjacency list representation is:
+
+A → B, C
+B → A, C
+C → A, B, D
+D → C
+
+Advantages:
+
+- Requires less memory for sparse graphs.
+- Easy to traverse neighboring vertices.
+- Suitable for graphs with a small number of edges.
+- Space complexity is O(V + E).
+
+Disadvantages:
+
+- Checking whether an edge exists can take more time.
+- Finding a specific connection requires searching the neighbor list.
+
+2. Adjacency Matrix
+
+An Adjacency Matrix represents a graph using a two-dimensional matrix of size V × V.
+
+If there is an edge between two vertices, the value is 1. Otherwise, the value is 0.
+
+Example:
+
+Vertex| A| B| C| D
+A| 0| 1| 1| 0
+B| 1| 0| 1| 0
+C| 1| 1| 0| 1
+D| 0| 0| 1| 0
+
+Advantages:
+
+- Easy to implement.
+- Checking whether an edge exists takes O(1) time.
+- Suitable for dense graphs.
+
+Disadvantages:
+
+- Requires more memory for sparse graphs.
+- Stores values even when no connection exists.
+- Space complexity is O(V²).
+
+3. Comparison Between Adjacency List and Adjacency Matrix
+
+Feature| Adjacency List| Adjacency Matrix
+Representation| List of neighbors| Two-dimensional matrix
+Space Complexity| O(V + E)| O(V²)
+Checking an Edge| O(degree of vertex)| O(1)
+Traversing Neighbors| O(degree of vertex)| O(V)
+Memory Usage| Efficient for sparse graphs| Less efficient for sparse graphs
+Best Used For| Sparse graphs| Dense graphs
+Adding an Edge| Usually O(1)| O(1)
+
+Where:
+
+- V = Number of vertices.
+- E = Number of edges.
+- Degree = Number of neighbors of a vertex in an undirected graph.
+
+Conclusion
+
+Adjacency List is more memory-efficient for sparse graphs because it stores existing connections only. Adjacency Matrix provides faster edge checking but requires more memory because it stores a complete matrix.
+
+Therefore, Adjacency List is generally preferred for sparse graphs, while Adjacency Matrix is suitable for dense graphs or applications that frequently check whether an edge exists.
